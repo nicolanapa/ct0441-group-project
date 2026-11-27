@@ -1,8 +1,7 @@
 #include <stdio.h>
 
-int main()
-{
-    printf("Test\n");
+int main() {
+	printf("Test\n");
 
-    return 0;
+	return 0;
 }
