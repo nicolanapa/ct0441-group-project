@@ -10,8 +10,8 @@
 				"-pedantic",
 				"-g",
 				"-o",
-				"${workspaceFolder}/build/${fileBasenameNoExtension}",
-				"${file}"
+				"${workspaceFolder}/build/main",
+				"${workspaceFolder}/src/*.c"
 			],
 			"options": {
 				"cwd": "${fileDirname}"
