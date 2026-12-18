@@ -16,3 +16,10 @@ After map generation => make 2 beach tiles become of type shipwreck and lighthou
 make 2 normal tiles become of type coral_cave and jaguar_den,
 make sure that there's at least 1 spring
 */
+
+struct location {
+	int status : 2; // 2^2 values = 4 possible values by using bit fields
+	char type[];
+};
+
+struct location map[9][9];
