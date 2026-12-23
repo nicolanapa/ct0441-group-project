@@ -2,7 +2,7 @@
 #define MATCH_DATA_H
 struct location {
 	int status : 2; // 2^2 values = 4 possible values by using bit fields
-	char type[20];
+	char type[11];
 };
 
 struct location map[9][9];
