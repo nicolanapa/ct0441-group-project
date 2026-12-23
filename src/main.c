@@ -1,7 +1,11 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "new_match.h"
 
 int main() {
+	srand(time(NULL));
+
 	printf(
 		"Menu Principale:\n"
 		"1. Nuova partita\n"
