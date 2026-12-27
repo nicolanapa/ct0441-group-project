@@ -26,6 +26,7 @@ int map_gen() {
 					case 2:
 						strcpy(map[i][i2].type, "forest");
 						break;
+
 					case 3:
 						strcpy(map[i][i2].type, "swamp");
 						break;
