@@ -5,5 +5,5 @@ struct location {
 	char type[11];
 };
 
-struct location map[9][9];
+extern struct location map[9][9]; // Declaration
 #endif

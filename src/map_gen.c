@@ -4,7 +4,7 @@
 #include "match_data.h"
 #include "helper/rand_range.h"
 
-extern struct location map[9][9];
+struct location map[9][9]; // Definition
 
 int map_gen() {
 	unsigned char spring_number = 0;
@@ -71,7 +71,8 @@ int map_gen() {
 	// TODO: Replace the needed tiles for the special locations
 
 	// TODO: Move into a function / helper
-	// rand_range(1, 10) or rand_range(1,50) for more randomness? e.x. [1, 5] for row; [6, 10] for direction
+	// rand_range(1, 10) or rand_range(1,50) for more randomness? e.x. [1, 5]
+	// for row; [6, 10] for direction
 	int row = rand_range(0, 1);
 	int direction = 0;
 	printf("%d row\n\n", row);
