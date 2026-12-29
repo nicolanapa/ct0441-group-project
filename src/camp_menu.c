@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "helper/rand_range.h"
 
-int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway, unsigned int food, unsigned int water, unsigned int wood, 
+int camp_menu(unsigned int day, int castaway_healths[], unsigned int castaway_names[], unsigned int n_castaway, unsigned int food, unsigned int water, unsigned int wood, 
 	unsigned int rope, _Bool objects[], _Bool reveal_positions, _Bool key_objects[], _Bool reveal_lighthouse) {
 	if (day == 0) {
 		return 0;
@@ -9,7 +9,7 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 	if (day == 31){
 		printf("\n\nLa stagione degli uragani è arrivata, ");
 		printf("GAME OVER\n");
-		return camp_menu(0, castaway_healths, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
+		return camp_menu(0, castaway_healths, castaway_names, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
 	}
 	int count_dead_castaways = 0;
 	for (int i = 0; i < n_castaway; ++i){
@@ -20,7 +20,7 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 	if (count_dead_castaways == n_castaway){
 		printf("Nessun naufrago è sopravvissuto, ");
 		printf("GAME OVER\n");
-		return camp_menu(0, castaway_healths, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
+		return camp_menu(0, castaway_healths, castaway_names, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
 	}
 	int n_key_objects = 0;
 	for (int i = 0; i < 3; ++i){
@@ -88,34 +88,34 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 					switch(dice_throw_resources){
 						case 1:
 							castaway_healths[i]-=2;
-							printf("Il naufrago %d si è ferito\n", i+1);
+							printf("Il naufrago %u si è ferito\n", castaway_names[i]);
 							break;
 						
 						case 2:
 							wood+=2;
-							printf("Il naufrago %d ha trovato 2 Legna\n", i+1);
+							printf("Il naufrago %u ha trovato 2 Legna\n", castaway_names[i]);
 							break;
 
 						case 3:
 							food+=2;
-							printf("Il naufrago %d ha trovato 2 Cibo\n", i+1);
+							printf("Il naufrago %u ha trovato 2 Cibo\n", castaway_names[i]);
 							break;
 						
 						case 4:
 							water+=2;
-							printf("Il naufrago %d ha trovato 2 Acqua\n", i+1);
+							printf("Il naufrago %u ha trovato 2 Acqua\n", castaway_names[i]);
 							break;
 						
 						case 5:
 							food+=1;
 							water+=1;
-							printf("Il naufrago %d ha trovato 1 Cibo e 1 Acqua\n", i+1);
+							printf("Il naufrago %u ha trovato 1 Cibo e 1 Acqua\n", castaway_names[i]);
 							break;
 						
 						case 6:
 							food+=2;
 							water+=2;
-							printf("Il naufrago %d ha trovato 2 Cibo e 2 Acqua\n", i+1);
+							printf("Il naufrago %u ha trovato 2 Cibo e 2 Acqua\n", castaway_names[i]);
 							break;
 						
 						default:
@@ -143,7 +143,7 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 		case '4':
 			printf("Hai scelto Magazzino e Squadra\n\n");
 			for(int i = 0; i < n_castaway; ++i){
-				printf("Naufrago %d, salute: %d\n", i+1, castaway_healths[i]);
+				printf("Naufrago %d, salute: %d\n", castaway_names[i], castaway_healths[i]);
 			}
 			printf("Risorse possedute: Cibo %d | Acqua %d | Legna %d | Corda %d\n", food, water, wood, rope);
 			printf("Oggetti posseduti: ");
@@ -220,14 +220,10 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 										printf("Il naufrago è a vita massima e quindi non può essere curato, riprovare\n");
 									} else {
 										int dice_throw_lab = rand_range(1,6);
-										printf(" %d", dice_throw_lab);//test
 										if((castaway_healths[choosen_castaway] + dice_throw_lab) > 10){
-											printf("enter if");//temp
 											dice_throw_lab = dice_throw_lab - ((castaway_healths[choosen_castaway] + dice_throw_lab) - 10);
-											printf(" %d", dice_throw_lab);//test
 										}
 										castaway_healths[choosen_castaway] += dice_throw_lab;
-										printf(" %d", castaway_healths[choosen_castaway]);
 										printf("Il naufrago si è curato di %d punti salute\n", dice_throw_lab);
 										enter_castaway_selection = 0;
 									}
@@ -276,7 +272,7 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 				scanf(" %c", &leave_option);
 				if(leave_option == 'Y'){
 					printf("\n");
-					return camp_menu(0, castaway_healths, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
+					return camp_menu(0, castaway_healths, castaway_names, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
 				}
 			}
 			break;
@@ -287,25 +283,31 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 	if(go_to_night){
 		for(int i = 0; i < n_castaway; ++i){
 			if(food > 0 && castaway_healths[i] > 0){
-				printf("Cibo consumato da naufrago %d\n", i+1);
+				printf("Cibo consumato da naufrago %d\n", castaway_names[i]);
 				food--;
 			} else {
-				castaway_healths[i]-=2;
-				printf("Il naufrago %d prende 2 danni per mancanza di cibo\n", i+1);
+				if(castaway_healths[i] > 0){
+					castaway_healths[i]-=2;
+					printf("Il naufrago %d prende 2 danni per mancanza di cibo\n", castaway_names[i]);
+				}
 			}
 			if(water > 0 && castaway_healths[i] > 0){
-				printf("Acqua consumata da naufrago %d\n", i+1);
+				printf("Acqua consumata da naufrago %d\n", castaway_names[i]);
 				water--;
 			} else {
-				castaway_healths[i]-=2;
-				printf("Il naufrago %d prende 2 danni per mancanza di acqua\n", i+1);
+				if(castaway_healths[i] > 0){
+					castaway_healths[i]-=2;
+					printf("Il naufrago %d prende 2 danni per mancanza di acqua\n", castaway_names[i]);
+				}
 			}
 			if(castaway_healths[i] <= 0){
-				printf("Il naufrago %d è morto\n", i+1);//TODO: evitare utilizzo nomi naufraghi morti (Usare array per salvare numeri)
-				if(i != n_castaway-1){//l'ultimo arrivato prende il nome del morto
-					castaway_healths[i] = castaway_healths[n_castaway-1];
-					castaway_healths[n_castaway-1] = 0;//= castaway_healths[i]
-				}//se era l'ultimo arrivato non viene considerato grazie a n_castaway
+				printf("Il naufrago %d è morto\n", castaway_names[i]);
+				for(int j = i; j < n_castaway -1; ++j){
+					castaway_healths[j] = castaway_healths[j+1];
+					castaway_names[j] = castaway_names[j+1];
+					castaway_healths[j+1] = 0; //= castaway_healths[i]
+					castaway_names[j+1] = castaway_names[i];
+				}
 				n_castaway--;
 				i--;
 			}
@@ -320,5 +322,5 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 			}
 		day++;
 	}
-	return camp_menu(day, castaway_healths, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
+	return camp_menu(day, castaway_healths, castaway_names, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
 }

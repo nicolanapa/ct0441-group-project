@@ -9,6 +9,7 @@ int new_match(_Bool cheats) {
 	map_gen();
 	unsigned int day = 1;
 	int castaway_healths[30];
+	unsigned int castaway_names[30];
 	unsigned int n_castaway = 4;
 	unsigned int food = 8;
 	unsigned int water = 8;
@@ -91,11 +92,11 @@ int new_match(_Bool cheats) {
 					break;
 			}
 		}
-	}
-		
+	}	
 	for(int i = 0; i < n_castaway; ++i){
 		castaway_healths[i] = generic_castaway_health;
+		castaway_names[i] = i+1;
 	}
-	camp_menu(day, castaway_healths, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
+	camp_menu(day, castaway_healths, castaway_names, n_castaway, food, water, wood, rope, objects, reveal_positions, key_objects, reveal_lighthouse);
 	return 0;
 }
