@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "helper/rand_range.h"
 
 int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway, unsigned int food, unsigned int water, unsigned int wood, 
 	unsigned int rope, _Bool objects[], _Bool reveal_positions, _Bool key_objects[], _Bool reveal_lighthouse) {
@@ -65,8 +66,56 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 			go_to_night = 1;
 			break;
 
-		case '2':
+		case '2': //TODO: migliorare tabella e aggiungere controllo Sorgente 
 			printf("Hai scelto Raccogli risorse\n");
+			for(int i = 0; i < n_castaway; ++i){
+				if(castaway_healths[i] >= 3){
+					printf(
+						"\nIl naufrago %d sta tirando un dado: \n"
+						"1: Il naufrago si ferisce: -2 salute\n"
+						"2: +2 Legna\n"
+						"3: +2 Cibo\n"
+						"4: +2 Acqua\n"
+						"5: +1 Cibo, +1 Acqua\n"
+						"6: +2 Cibo, +2 Acqua\n",
+					i);
+					int dice_throw_resources = rand_range(1,6);
+					printf("Risultato: %d", dice_throw_resources);
+					switch(dice_throw_resources){
+						case 1:
+							castaway_healths[i]-=2;
+							break;
+						
+						case 2:
+							wood+=2;
+							break;
+
+						case 3:
+							food+=2;
+							break;
+						
+						case 4:
+							water+=2;
+							break;
+						
+						case 5:
+							food+=1;
+							water+=1;
+							break;
+						
+						case 6:
+							food+=2;
+							water+=2;
+							break;
+						
+						default:
+							printf(", errore nel tiro del dado\n");
+							break;
+						
+					}
+					printf("\n\n");
+				}
+			}
 			go_to_night = 1;
 			break;
 			
@@ -134,11 +183,11 @@ int camp_menu(unsigned int day, int castaway_healths[], unsigned int n_castaway,
 	int temp_n_castaway = n_castaway;
 	if(go_to_night){
 		for(int i = 0; i < n_castaway; ++i){
-			if(food > 0){
+			if(food > 0 && castaway_healths[i] > 0){
 				printf("Cibo consumato da naufrago %d\n", i+1);//TEMP
 				food--;
 			} else castaway_healths[i]-=2;
-			if(water > 0){
+			if(water > 0 && castaway_healths[i] > 0){
 				water--;
 			} else castaway_healths[i]-=2;
 			if(castaway_healths[i] <= 0){ //TODO: effettuare questo controllo ancbe prima
