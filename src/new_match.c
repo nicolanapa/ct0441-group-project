@@ -8,7 +8,7 @@
 int new_match(_Bool cheats) { 
 	map_gen();
 	unsigned int day = 1;
-	unsigned int castaway_healths[30];
+	int castaway_healths[30];
 	unsigned int n_castaway = 4;
 	unsigned int food = 8;
 	unsigned int water = 8;
