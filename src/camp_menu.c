@@ -1,11 +1,12 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include "helper/rand_range.h"
 
 int camp_menu(unsigned int day, int castaway_healths[],
 			  unsigned int castaway_names[], unsigned int n_castaway,
 			  unsigned int food, unsigned int water, unsigned int wood,
-			  unsigned int rope, _Bool objects[], _Bool reveal_positions,
-			  _Bool key_objects[], _Bool reveal_lighthouse) {
+			  unsigned int rope, bool objects[], bool reveal_positions,
+			  bool key_objects[], bool reveal_lighthouse) {
 	// TODO: Helper Function to return if game over
 	if (day == 0) {
 		return 0;
@@ -58,11 +59,11 @@ int camp_menu(unsigned int day, int castaway_healths[],
 
 	unsigned char camp_menu_input;
 	int choosen_castaway = 0;
-	_Bool enter_castaway_selection = 1;
-	_Bool enter_lab = 1;
+	bool enter_castaway_selection = 1;
+	bool enter_lab = 1;
 	unsigned char lab_object_select;
 	unsigned char leave_option = 'D';
-	_Bool go_to_night = 0;
+	bool go_to_night = 0;
 
 	scanf(" %c", &camp_menu_input);
 

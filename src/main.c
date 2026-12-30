@@ -1,13 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <time.h>
 #include "new_match.h"
 
 int main() {
 	srand(time(NULL));
 
-	_Bool exit = 0;
-	_Bool cheats_on = 0;
+	bool exit = 0;
+	bool cheats_on = 0;
 	char SOS_code[9] = "...---...";
 	int code_count = 0;
 

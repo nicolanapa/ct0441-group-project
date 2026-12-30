@@ -1,11 +1,12 @@
+#include <stdio.h>
+#include <stdbool.h>
 #include "map_gen.h"
 #include "camp_menu.h"
-#include <stdio.h>
 
 // By including "match_data.h", "map" can be used freely in new_match.c
 // #include "match_data.h"
 
-int new_match(_Bool cheats) {
+int new_match(bool cheats) {
 	map_gen();
 
 	unsigned int day = 1;
@@ -17,21 +18,21 @@ int new_match(_Bool cheats) {
 	unsigned int wood = 0;
 	unsigned int rope = 0;
 
-	_Bool objects[2] = {0};		 // fish net = [0], water tank = [1]
-	_Bool reveal_positions = 0;	 // TODO: map cells revealing
-	_Bool key_objects[3] = {0};	 // lamp oil = [0], lighthouse key = objects[1],
-								 // lighthouse lent = [2]
-	_Bool reveal_lighthouse = 0; // TODO: Reveal lighthouse position
+	bool objects[2] = {0};		// fish net = [0], water tank = [1]
+	bool reveal_positions = 0;	// TODO: map cells revealing
+	bool key_objects[3] = {0};	// lamp oil = [0], lighthouse key = objects[1],
+								// lighthouse lent = [2]
+	bool reveal_lighthouse = 0; // TODO: Reveal lighthouse position
 
 	unsigned int generic_castaway_health = 10;
 
 	// TODO: Move the cheats section into a subfunction
 	if (cheats) {
-		_Bool enter_cheats_selection[3] = {0};
+		bool enter_cheats_selection[3] = {0};
 		char base_stats_selection;
 		char reveal_position_selection;
 		char final_mission_selection;
-		_Bool cheat_selection_error = 1;
+		bool cheat_selection_error = 1;
 
 		while (!enter_cheats_selection[0]) {
 			printf(
