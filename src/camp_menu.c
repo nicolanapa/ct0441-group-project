@@ -1,41 +1,18 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include "helper/rand_range.h"
+#include "helper/game_over_checker.h"
 
 int camp_menu(unsigned int day, int castaway_healths[],
 			  unsigned int castaway_names[], unsigned int n_castaway,
 			  unsigned int food, unsigned int water, unsigned int wood,
 			  unsigned int rope, bool objects[], bool reveal_positions,
 			  bool key_objects[], bool reveal_lighthouse) {
-	// TODO: Helper Function to return if game over
-	if (day == 0) {
-		return 0;
-	} else if (day == 31) {
-		printf("\n\nLa stagione degli uragani è arrivata, ");
-		printf("GAME OVER\n");
-
-		return camp_menu(0, castaway_healths, castaway_names, n_castaway, food,
-						 water, wood, rope, objects, reveal_positions,
-						 key_objects, reveal_lighthouse);
+	if (game_over_checker(day, n_castaway, castaway_healths)) {
+		return 1;
 	}
 
-	int count_dead_castaways = 0;
-
-	for (int i = 0; i < n_castaway; ++i) {
-		if (castaway_healths[i] == 0) {
-			count_dead_castaways++;
-		}
-	}
-
-	if (count_dead_castaways == n_castaway) {
-		printf("Nessun naufrago è sopravvissuto, ");
-		printf("GAME OVER\n");
-
-		return camp_menu(0, castaway_healths, castaway_names, n_castaway, food,
-						 water, wood, rope, objects, reveal_positions,
-						 key_objects, reveal_lighthouse);
-	}
-
+	// Why re-do the loop every single time?
 	int n_key_objects = 0;
 	for (int i = 0; i < 3; ++i) {
 		if (key_objects[i] == 1) {
