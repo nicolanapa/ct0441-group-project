@@ -9,6 +9,9 @@
 int new_match(bool cheats) {
 	map_gen();
 
+	// TODO?: Struct for all these variables
+	// to allow Bit Fields usage (to reduce memory used)
+	// and easier passing in Function Parameters
 	unsigned int day = 1;
 	int castaway_healths[30];
 	unsigned int castaway_names[30];
