@@ -70,6 +70,8 @@ int camp_menu(unsigned int day, int castaway_healths[],
 	// TODO!: Refactor every option in its own Function
 	// A file shouldn't be 100/200/300 lines
 
+	// TODO: "Press any key to continue..." at the end of some menu options
+
 	switch (camp_menu_input) {
 		case '1':
 			/*
