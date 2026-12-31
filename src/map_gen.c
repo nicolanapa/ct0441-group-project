@@ -11,23 +11,17 @@ int map_gen() {
 	unsigned char spring_number = default_map_gen();
 
 	if (!spring_number) {
-		location spring = {0, "spring"};
+		replace_tile(&(location){0, "spring"}, 0, 1, 0);
 
-		replace_tile(&spring, 0, 1, 0);
 		spring_number++;
 	}
 
 	map_output(true);
 
-	location shipwreck = {0, "shipwreck"};
-	location lighthouse = {0, "lighthouse"};
-	location coral_cave = {0, "coral_cave"};
-	location jaguar_den = {0, "jaguar_den"};
-
-	replace_tile(&shipwreck, 1, 0, spring_number);
-	replace_tile(&lighthouse, 1, 0, spring_number);
-	replace_tile(&coral_cave, 1, 1, spring_number);
-	replace_tile(&jaguar_den, 1, 1, spring_number);
+	replace_tile(&(location){0, "shipwreck"}, 1, 0, spring_number);
+	replace_tile(&(location){0, "lighthouse"}, 1, 0, spring_number);
+	replace_tile(&(location){0, "coral_cave"}, 1, 1, spring_number);
+	replace_tile(&(location){0, "jaguar_den"}, 1, 1, spring_number);
 
 	map_output(true);
 
