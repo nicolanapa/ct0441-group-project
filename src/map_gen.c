@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include "match_data.h"
 #include "helper/rand_range.h"
+#include "helper/map_output.h"
 
 struct location map[9][9]; // Definition
 
-int map_gen() {
+unsigned char default_map_gen() {
 	unsigned char spring_number = 0;
 
 	for (int i = 0; i < 9; i++) {
@@ -51,29 +52,23 @@ int map_gen() {
 		}
 	}
 
-	printf("\n");
+	return spring_number;
+}
 
-	// if (!spring_number) {
-	//  TODO: Check if there's at least one spring
+int map_gen() {
+	unsigned char spring_number = default_map_gen();
 
-	printf("%d springs\n", spring_number);
-	//}
-
-	// TODO: Helper that outputs the whole map, in either game (single
-	// characters) or developer view (full details)
-	for (int i = 0; i < 9; i++) {
-		for (int i2 = 0; i2 < 9; i2++) {
-			printf("%d %s   ", (int)map[i][i2].status, map[i][i2].type);
-		}
-
-		printf("\n");
+	if (!spring_number) {
+		printf("\n%d springs", spring_number);
 	}
+
+	map_output(true);
 
 	// TODO: Replace the needed tiles for the special locations
 
 	// TODO: Move into a function / helper
-	// rand_range(1, 10) or rand_range(1,50) for more randomness? e.x. [1, 5]
-	// for row; [6, 10] for direction
+	// rand_range(1, 10) or rand_range(1,50) for more randomness?
+	// e.x. [1, 5] for row; [6, 10] for direction
 	int row = rand_range(0, 1);
 	int direction = 0;
 	printf("%d row\n\n", row);
@@ -91,9 +86,9 @@ int map_gen() {
 
 		if (!left_or_right) {
 			// TODO: while loop until everything is cleared
-			// (shipwreck and then lighthouse, same thing for springs and the
-			// internal special places) Check if there's already a type x and if
-			// true retry once more
+			// (shipwreck and then lighthouse, same thing for springs and
+			// the internal special places) Check if there's already a type
+			// x and if true retry once more
 
 			if (strcmp(map[row][0].type, "beach") == 0) {
 				strcpy(map[row][0].type, "shipwreck");
@@ -150,14 +145,7 @@ int map_gen() {
 		}
 	}
 
-	printf("\n\n");
-	for (int i = 0; i < 9; i++) {
-		for (int i2 = 0; i2 < 9; i2++) {
-			printf("%d %s   ", (int)map[i][i2].status, map[i][i2].type);
-		}
-
-		printf("\n");
-	}
+	map_output(true);
 
 	return 0;
 }
