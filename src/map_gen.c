@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdbool.h>
 #include "match_data.h"
 #include "helper/map/default_map_gen.h"
@@ -24,6 +23,8 @@ int map_gen() {
 	replace_tile(&(location){0, "jaguar_den"}, 1, 1, spring_number);
 
 	map_output(true);
+
+	map_output(false);
 
 	return 0;
 }
