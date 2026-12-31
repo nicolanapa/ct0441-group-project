@@ -11,13 +11,10 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 	int row_or_direction = 0;
 	bool which_side = 0;
 
-	// TODO: Fast refactor of row, direction and rand_range
-	// TODO: refactor of
-	// strcpy(choosen_tile->type, place->type);
-	// choosen_tile->status = place->status;
-	while (1) {
-		location* choosen_tile;
+	location* choosen_tile;
 
+	// TODO: Fast refactor of row, direction and rand_range
+	while (1) {
 		if (internal_tile) {
 			row = rand_range(1, 7);
 			direction = rand_range(1, 7);
@@ -54,8 +51,8 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 			}
 		}
 
-		printf("\n\n%d row %d direction %d %d\n\n", row, direction,
-			   row_or_direction, which_side);
+		// printf("\n\n%d row %d direction %d %d\n\n", row, direction,
+		//	   row_or_direction, which_side);
 
 		if (internal_tile && row == 4 && direction == 4) {
 			continue;
@@ -63,9 +60,6 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 
 		// Alias for Spring
 		if (internal_tile && !special_tile) {
-			strcpy(choosen_tile->type, place->type);
-			choosen_tile->status = place->status;
-
 			break;
 		} else if (internal_tile) { // Alias for Coral Cave and Jaguar Den
 			if ((strcmp(choosen_tile->type, "spring") == 0) &&
@@ -78,9 +72,6 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 				continue;
 			}
 
-			strcpy(choosen_tile->type, place->type);
-			choosen_tile->status = place->status;
-
 			break;
 		}
 
@@ -91,11 +82,11 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 			continue;
 		}
 
-		strcpy(choosen_tile->type, place->type);
-		choosen_tile->status = place->status;
-
 		break;
 	}
+
+	strcpy(choosen_tile->type, place->type);
+	choosen_tile->status = place->status;
 
 	return 0;
 }
