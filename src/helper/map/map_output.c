@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include "../match_data.h"
+#include "../../match_data.h"
 
 int map_output(bool reveal_map) {
 	printf("\n");
