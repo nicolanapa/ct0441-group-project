@@ -13,17 +13,24 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 
 	location* choosen_tile;
 
-	// TODO: Fast refactor of row, direction and rand_range
-	while (1) {
-		if (internal_tile) {
-			row = rand_range(1, 7);
-			direction = rand_range(1, 7);
+	int min = 0;
+	int max = 0;
 
+	if (internal_tile) {
+		min = 1;
+		max = 7;
+	} else {
+		min = 0;
+		max = 8;
+	}
+
+	while (1) {
+		row = rand_range(min, max);
+		direction = rand_range(min, max);
+
+		if (internal_tile) {
 			choosen_tile = &map[row][direction];
 		} else {
-			row = rand_range(0, 8);
-			direction = rand_range(0, 8);
-
 			row_or_direction = rand_range(1, 100);
 
 			// I'm trying to make this part as general as possible!
