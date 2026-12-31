@@ -68,34 +68,16 @@ int replace_tile(location* place, bool special_tile, bool internal_tile,
 		}
 
 		// Alias for Lighthouse and Shipwreck
+
 		bool is_beach_tile = strcmp(choosen_place->type, "beach") == 0;
-
-		if (row_or_direction <= 50) {
-			if (!which_side && is_beach_tile) {
-				strcpy(choosen_place->type, place->type);
-				choosen_place->status = place->status;
-
-				break;
-
-			} else if (which_side && is_beach_tile) {
-				strcpy(choosen_place->type, place->type);
-				choosen_place->status = place->status;
-
-				break;
-			}
-		} else {
-			if (!which_side && is_beach_tile) {
-				strcpy(choosen_place->type, place->type);
-				choosen_place->status = place->status;
-
-				break;
-			} else if (which_side && is_beach_tile) {
-				strcpy(choosen_place->type, place->type);
-				choosen_place->status = place->status;
-
-				break;
-			}
+		if (!is_beach_tile) {
+			continue;
 		}
+
+		strcpy(choosen_place->type, place->type);
+		choosen_place->status = place->status;
+
+		break;
 	}
 
 	return 0;
