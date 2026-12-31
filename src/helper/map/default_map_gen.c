@@ -10,7 +10,6 @@ unsigned char default_map_gen() {
 			if (i2 == 0 || i == 0 || i == 8 || i2 == 8) {
 				map[i][i2].status = 0;
 				strcpy(map[i][i2].type, "beach");
-
 			} else if (i == 4 && i2 == 4) {
 				map[i][i2].status = 2;
 				strcpy(map[i][i2].type, "camp");
