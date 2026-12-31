@@ -12,7 +12,8 @@
 				"-o",
 				"${workspaceFolder}/build/main",
 				"${workspaceFolder}/src/*.c",
-				"${workspaceFolder}/src/*/*.c"
+				"${workspaceFolder}/src/*/*.c",
+				"${workspaceFolder}/src/*/*/*.c"
 			],
 			"options": {
 				"cwd": "${fileDirname}"
