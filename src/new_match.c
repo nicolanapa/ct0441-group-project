@@ -1,31 +1,25 @@
 #include <stdio.h>
-#include <stdbool.h>
 #include "map_gen.h"
 #include "camp_menu.h"
+#include "match_data.h"
 
 // By including "match_data.h", "map" can be used freely in new_match.c
-// #include "match_data.h"
 
 int new_match(bool cheats) {
 	map_gen();
 
-	// TODO?: Struct for all these variables
-	// to allow Bit Fields usage (to reduce memory used)
-	// and easier passing in Function Parameters
-	unsigned int day = 1;
-	int castaway_healths[30];
-	unsigned int castaway_names[30];
-	unsigned int n_castaway = 4;
-	unsigned int food = 8;
-	unsigned int water = 8;
-	unsigned int wood = 0;
-	unsigned int rope = 0;
-
-	bool objects[2] = {0};		// fish net = [0], water tank = [1]
-	bool reveal_positions = 0;	// TODO: map cells revealing
-	bool key_objects[3] = {0};	// lamp oil = [0], lighthouse key = objects[1],
-								// lighthouse lent = [2]
-	bool reveal_lighthouse = 0; // TODO: Reveal lighthouse position
+	CampState state = {
+		.day = 1,
+		.n_castaway = 4,
+		.food = 8,
+		.water = 8,
+		.wood = 0,
+		.rope = 0,
+		.objects = {0, 0}, // fish net = [0], water tank = [1]
+		.reveal_positions = 0, // TODO: map cells revealing
+		.key_objects = {0, 0, 0}, // lamp oil = [0], lighthouse key = objects[1], lighthouse lent = [2]
+		.reveal_lighthouse = 0 // TODO: Reveal lighthouse position
+	};
 
 	unsigned int generic_castaway_health = 10;
 
@@ -35,22 +29,24 @@ int new_match(bool cheats) {
 		char base_stats_selection;
 		char reveal_position_selection;
 		char final_mission_selection;
-		bool cheat_selection_error = 1;
 
 		while (!enter_cheats_selection[0]) {
 			printf(
 				"Vuoi modificare le statistiche base (numero naufraghi, salute "
 				"dei naufraghi, quantità di risorse)? [Y/N]: ");
 			scanf(" %c", &base_stats_selection);
-
+			
 			switch (base_stats_selection) {
-				case 'Y':
-					while (cheat_selection_error) {
+				case 'Y': 
+					bool valid_castaway_count = 0;
+					while (!valid_castaway_count) {
 						printf("Inserisci il numero dei naufraghi (max 30): ");
-						scanf(" %u", &n_castaway);
+						scanf(" %u", &state.n_castaway);
 
-						if (n_castaway > 0 && n_castaway < 31) {
-							enter_cheats_selection[0] = 0;
+						if (state.n_castaway > 0 && state.n_castaway <= 30) {
+							valid_castaway_count = true;
+						} else {
+							printf("Valore non valido, riprova.\n");
 						}
 					}
 
@@ -58,24 +54,25 @@ int new_match(bool cheats) {
 					scanf(" %u", &generic_castaway_health);
 
 					printf("Inserisci la quantità base di cibo: ");
-					scanf(" %u", &food);
+					scanf(" %u", &state.food);
 
 					printf("Inserisci la quantità base di acqua: ");
-					scanf(" %u", &water);
+					scanf(" %u", &state.water);
 
 					printf("Inserisci la quantità base di legno: ");
-					scanf(" %u", &wood);
+					scanf(" %u", &state.wood);
 
 					printf("Inserisci la quantità base di stringa: ");
-					scanf(" %u", &rope);
+					scanf(" %u", &state.rope);
 
+					enter_cheats_selection[0] = 1;
 					break;
 
 				case 'N':
+					enter_cheats_selection[0] = 1;
 					break;
 
 				default:
-					enter_cheats_selection[0] = 1;
 					break;
 			}
 		}
@@ -86,13 +83,15 @@ int new_match(bool cheats) {
 
 			switch (reveal_position_selection) {
 				case 'Y':
-					reveal_positions = 1;
+					state.reveal_positions = 1;
+					enter_cheats_selection[1] = 1;
+					break;
 
 				case 'N':
+					enter_cheats_selection[1] = 1;
 					break;
 
 				default:
-					enter_cheats_selection[1] = 1;
 					break;
 			}
 		}
@@ -103,29 +102,29 @@ int new_match(bool cheats) {
 
 			switch (final_mission_selection) {
 				case 'Y':
-					key_objects[0] = 1;
-					key_objects[1] = 1;
-					key_objects[2] = 1;
-					reveal_lighthouse = 1;
+					state.key_objects[0] = 1;
+					state.key_objects[1] = 1;
+					state.key_objects[2] = 1;
+					state.reveal_lighthouse = 1;
+					enter_cheats_selection[2] = 1;
+					break;
 
 				case 'N':
+				enter_cheats_selection[2] = 1;
 					break;
 
 				default:
-					enter_cheats_selection[2] = 1;
 					break;
 			}
 		}
 	}
 
-	for (int i = 0; i < n_castaway; ++i) {
-		castaway_healths[i] = generic_castaway_health;
-		castaway_names[i] = i + 1;
+	for (int i = 0; i < state.n_castaway; ++i) {
+		state.castaway_healths[i] = (int)generic_castaway_health;
+		state.castaway_names[i] = i + 1;
 	}
 
-	camp_menu(day, castaway_healths, castaway_names, n_castaway, food, water,
-			  wood, rope, objects, reveal_positions, key_objects,
-			  reveal_lighthouse);
+	camp_menu(&state);
 
 	return 0;
 }
